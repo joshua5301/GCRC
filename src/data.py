@@ -37,9 +37,9 @@ def load_dataset(name, root, device):
     for split, key in (('train', 'tr'), ('val', 'va'), ('test', 'te')):
         masks[split] = torch.zeros(nodes, dtype=torch.bool)
         masks[split][role[key]] = True
+    class_map = json.loads((folder / 'class_map.json').read_text())
     labels = np.zeros(nodes, dtype=int)
-    for node, label in json.loads((folder / 'class_map.json').read_text()).items():
-        labels[int(node)] = label
+    labels[np.array(list(class_map), dtype=int)] = list(class_map.values())
     features = np.load(folder / 'feats.npy')
     features = StandardScaler().fit(features[role['tr']]).transform(features)
     graph = T.ToUndirected()(Data(x=torch.FloatTensor(features), edge_index=torch.LongTensor(np.array(adj.nonzero())),

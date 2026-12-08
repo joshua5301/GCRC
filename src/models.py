@@ -30,7 +30,3 @@ def evaluate(model, graph, mask=None):
     if mask is not None:
         log_p, y = log_p[mask], y[mask]
     return 100 * (log_p.argmax(1) == y).double().mean().item(), F.nll_loss(log_p, y).item()
-
-
-def accuracy(model, graph, mask=None):
-    return evaluate(model, graph, mask)[0]
