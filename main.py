@@ -8,8 +8,7 @@ from src.clustering import cell_means, cluster
 from src.data import BUDGET, load_dataset, propagate
 from src.hyperparams import get_args
 from src.ops import make_deterministic
-from src.student import train_student
-from src.teacher import train_teacher
+from src.train import train_student, train_teacher
 
 args = get_args()
 make_deterministic()
@@ -20,7 +19,7 @@ graph, val, test = load_dataset(args.dataset, args.data_dir, device)
 cells = BUDGET[(args.dataset, args.ratio)]
 h = propagate(graph).double()
 if args.train_teacher:
-    teacher = train_teacher(args, graph, val, test, args.teacher_seed, args.teacher_wd, args.teacher_dropout, args.teacher_layers, args.hidden)
+    teacher = train_teacher(args, graph, val, test)
     print(f"teacher: val {teacher['val_acc']:.2f}  test {teacher['test_acc']:.2f}")
     logits = teacher['logits']
 else:
