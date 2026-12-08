@@ -26,6 +26,7 @@ bash run.sh [gpu] [data_dir]
 ```
 
 By default the teacher is loaded from `teachers/<dataset>/`; `--train_teacher` trains it from scratch with the same configuration (`TEACHERS` in `src/hyperparams.py`).
+Each run saves `cond_graph/<dataset>/<ratio>.pt` (`--save_dir`) with the condensed features `x`, soft labels `y`, adjacency `adj` (identity), the teacher labels `teacher_q` (softmax of teacher logits / T, all original nodes) and the cluster assignment `assign`.
 The other hyperparameters come from `BEST` in `src/hyperparams.py`; any of them can be overridden from the command line (`--stage1_only` skips stage 2).
 Cora and Citeseer are downloaded by PyG. Ogbn-arxiv, Flickr and Reddit are read from `data_dir/{ogbn-arxiv,flickr,reddit}/raw/` in the GraphSAINT format (`adj_full.npz`, `feats.npy`, `class_map.json`, `role.json`); Flickr and Reddit are inductive.
 

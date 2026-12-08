@@ -46,6 +46,7 @@ def get_args():
     parser.add_argument('--teacher_dropout', type=float)
     parser.add_argument('--teacher_seed', type=int, default=0)
     parser.add_argument('--teacher_dir', default='./teachers/')
+    parser.add_argument('--save_dir', default='./cond_graph/')
     parser.add_argument('--train_teacher', action='store_true')
     parser.add_argument('--T', type=float)
     parser.add_argument('--lam', type=float)

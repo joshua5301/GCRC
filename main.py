@@ -32,5 +32,9 @@ if args.penalty is None:
 else:
     x, y = bilevel(h, q, assign, cells, args.penalty, args.steps, args.rank, args.stage2_lr, args.leak)
 
+out = Path(args.save_dir) / args.dataset
+out.mkdir(parents=True, exist_ok=True)
+torch.save(dict(x=x.float().cpu(), y=y.float().cpu(), adj=torch.eye(cells), teacher_q=q.float().cpu(), assign=assign.cpu()), out / f'{args.ratio:g}.pt')
+
 scores = np.array([train_student(args, x.float(), y.float(), val, test, args.seed + i) for i in range(args.repeat)])
 print(f'{args.dataset} {args.ratio:g}: test {scores[:, 1].mean():.2f} +- {scores[:, 1].std():.2f}  val {scores[:, 0].mean():.2f}')
